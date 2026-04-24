@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kanban Board</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📋%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <div class="logo">
+        <span class="logo-icon">📋</span>
+        <span class="logo-text">Kanban Board</span>
+      </div>
+      <p>Drag tasks between columns and add new tasks.</p>
+    </header>
+
+    <section class="controls">
+      <input id="new-task-input" type="text" placeholder="Enter new task" aria-label="New task description">
+      <select id="new-task-column" aria-label="Select column">
+        <option value="todo">To Do</option>
+        <option value="in-progress">In Progress</option>
+        <option value="done">Done</option>
+      </select>
+      <button id="add-task-button">Add Task</button>
+      <button id="theme-toggle-button" class="secondary-button">Night Mode</button>
+      <button id="clear-board-button" class="secondary-button small-button">🗑️ Delete List</button>
+    </section>
+
+    <section class="board-meta">
+      <span id="board-summary">Add a task to begin organizing your workflow.</span>
+      <div id="delete-zone" class="delete-zone" title="Drag tasks here to delete">
+        <span class="delete-icon">🗑️</span>
+        <span class="delete-text">Drop to Delete</span>
+      </div>
+    </section>
+
+    <section class="board">
+      <div class="column" data-column="todo">
+        <h2>To Do <span class="count" id="todo-count">0</span></h2>
+        <div class="task-list" id="todo" data-status="todo"></div>
+      </div>
+
+      <div class="column" data-column="in-progress">
+        <h2>In Progress <span class="count" id="in-progress-count">0</span></h2>
+        <div class="task-list" id="in-progress" data-status="in-progress"></div>
+      </div>
+
+      <div class="column" data-column="done">
+        <h2>Done <span class="count" id="done-count">0</span></h2>
+        <div class="task-list" id="done" data-status="done"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
